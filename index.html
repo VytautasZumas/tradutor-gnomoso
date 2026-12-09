@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#484e22">
+<title>Correio dos Gnomos</title>
+<link rel="preload" href="amatic-bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="style.css?v=3">
+<script type="module" src="app.js?v=4"></script>
+</head>
+<body>
+<header class="top"><div class="wrap navbar"><a class="brand" href="#inicio"><span class="brand-seal" aria-hidden="true"><svg class="envelope" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="1" width="22" height="16" rx="2"/><path d="m2 3 10 7 10-7 M2 15l7-6m13 6-7-6"/></svg></span> Correio dos Gnomos</a><a class="nav-link" href="#alfabeto">Ver alfabeto <span aria-hidden="true">↓</span></a></div></header>
+<main id="inicio">
+<section class="hero" aria-labelledby="hero-title">
+<div class="hero-art" aria-hidden="true"></div>
+<div class="wrap hero-inner"><div class="hero-copy">
+<div class="flourish" aria-hidden="true"><span></span><b>✿</b><span></span></div>
+<h1 id="hero-title">Correio dos<br><em>Gnomos</em></h1>
+<p>Escreva bilhetes secretos em gnomês e descubra o que os seus amigos escreveram.</p>
+<a href="#mesa" class="hero-button">Criar um bilhete <span aria-hidden="true">↓</span></a>
+</div></div>
+<i class="firefly f1" aria-hidden="true"></i><i class="firefly f2" aria-hidden="true"></i>
+</section>
+<section class="wrap desk" id="mesa" aria-label="Mesa de correspondência">
+<div class="tabs" role="tablist" aria-label="O que você quer fazer?">
+<button type="button" id="writeTab" role="tab" aria-selected="true" aria-controls="writePanel"><span aria-hidden="true">✎</span> Escrever um bilhete</button>
+<button type="button" id="readTab" role="tab" aria-selected="false" aria-controls="readPanel" tabindex="-1"><span aria-hidden="true">⌕</span> Decifrar uma foto</button>
+</div>
+<div class="station" id="writePanel" role="tabpanel" aria-labelledby="writeTab">
+<div class="column"><p class="label"><span class="dot"></span> PORTUGUÊS</p><div class="message-heading">
+<h2>Sua mensagem</h2><button class="secondary" id="dictate" type="button" aria-controls="message" aria-describedby="speechHelp"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2m-7 9v3m-3 0h6"/></svg><span id="dictateLabel">Falar</span></button>
+</div><label class="sr" for="message">Mensagem em português</label><textarea id="message" maxlength="500" placeholder="Ex.: Encontro depois da aula!"></textarea><div class="field-foot"><button class="text-button" id="example" type="button">Usar um exemplo</button><output id="count" for="message">0 / 500</output></div>
+<p id="speechHelp" class="help">O ditado usa o reconhecimento de voz do navegador e pode precisar de internet.</p>
+<p id="speechStatus" class="help" role="status"></p></div>
+<div class="column"><p class="label red"><span class="dot"></span> GNOMÊS</p><h2>Bilhete secreto</h2><div id="letter" class="letter"><span id="emptySymbol" aria-hidden="true"><svg class="envelope" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="1" width="22" height="16" rx="2"/><path d="m2 3 10 7 10-7 M2 15l7-6m13 6-7-6"/></svg></span><p id="emptyNote">Seu bilhete aparece aqui</p><div id="encoded" aria-label="Bilhete em símbolos gnomosos"></div></div><div class="field-foot"><button type="button" class="primary" id="download" disabled>Baixar bilhete <span aria-hidden="true">↓</span></button><span id="downloadStatus" role="status"></span></div></div>
+</div>
+<div class="station" id="readPanel" role="tabpanel" aria-labelledby="readTab" hidden>
+<div class="column"><p class="label red"><span class="dot"></span> GNOMÊS</p><h2>Foto do bilhete</h2>
+<p class="help">Fotografe o papel de frente, com boa luz. Deixe um espaço entre cada símbolo e um espaço maior entre as palavras.</p>
+<div class="upload"><label class="primary file-button">Tirar foto<input type="file" id="camera" accept="image/*" capture="environment"></label><label class="secondary file-button">Escolher imagem<input type="file" id="photo" accept="image/*"></label></div>
+<figure id="photoArea" hidden><figcaption>Arraste para recortar. Selecione só a parte escrita em gnomês.</figcaption><canvas id="preview" aria-label="Foto do bilhete"></canvas><button type="button" class="text-button" id="resetCrop">Usar foto inteira</button></figure>
+<button type="button" class="primary" id="readPhoto" disabled>Decifrar bilhete <span aria-hidden="true">✦</span></button><p id="photoStatus" class="help" role="status"></p></div>
+<div class="column"><p class="label"><span class="dot"></span> PORTUGUÊS</p><h2>Mensagem revelada</h2><label class="sr" for="decoded">Mensagem decifrada editável</label><textarea id="decoded" placeholder="A mensagem aparece aqui. Você pode corrigir o texto."></textarea><div id="review"></div><p class="help privacy">A foto é lida no seu aparelho.</p></div>
+</div>
+</section>
+<section id="alfabeto" class="wrap alphabet"><div class="alphabet-heading"><div><span class="alphabet-flower" aria-hidden="true">✿</span><h2>Alfabeto gnomoso</h2></div><p>Consulte os símbolos para escrever seus próprios bilhetes à mão.</p></div><div id="glyphGrid" class="glyph-grid"></div><p class="help">Letras com acento usam o símbolo da letra-base. O Ç usa o símbolo do C.</p></section>
+</main>
+<footer><div class="wrap footer-inner"><span><svg class="envelope" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="1" width="22" height="16" rx="2"/><path d="m2 3 10 7 10-7 M2 15l7-6m13 6-7-6"/></svg> Correio dos Gnomos</span><span>Inspirado em <cite>O Diário de Tarefas Gnomosas</cite></span><a href="#inicio">Voltar ao topo ↑</a></div></footer>
+</body></html>
