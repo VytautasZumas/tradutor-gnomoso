@@ -1,4 +1,4 @@
-# Gnomeis
+# Gnomês
 
 O Correio dos Gnomos é uma página em português para escrever e decifrar bilhetes com o alfabeto gnomoso, inspirada em *O Diário de Tarefas Gnomosas*.
 
