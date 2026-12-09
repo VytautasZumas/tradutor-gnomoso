@@ -69,7 +69,7 @@ textarea::placeholder{color:#746655}
 .field-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:42px;margin-top:10px;color:var(--muted);font-size:12px}
 .primary{background:var(--green);border:1px solid var(--green);color:white}
 .primary:hover:not(:disabled){background:#3a431c}
-.primary:disabled{opacity:.72;cursor:default}
+.primary:disabled,.secondary:disabled{opacity:.72;cursor:default}
 .secondary{background:#fffaf0;border:1px solid #b5a371;color:var(--olive)}
 .text-button{color:#4c542a;border:0;background:transparent;padding:7px 0;text-decoration:underline;text-underline-offset:3px;font-size:13px;font-weight:700}
 .upload{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
@@ -131,3 +131,6 @@ footer{background:var(--olive);color:var(--cream);font-size:13px}
 #dictate.listening{background:#f4e7ec;border-color:var(--berry)}
 #speechHelp,#speechStatus{margin:5px 0 0}
 #speechStatus:empty{margin:0}
+
+.letter-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+#downloadStatus:empty{margin:0}

@@ -38,6 +38,10 @@ for(const letter of alphabet) {
 const message=$('message');
 const encoded=$('encoded');
 const download=$('download');
+const shareLetter=$('shareLetter');
+const downloadStatus=$('downloadStatus');
+const letterFilename='bilhete-gnomoso.png';
+let sharePending=false;
 const isLetter=character=>character.length===1 && alphabet.includes(character);
 const encode=text=>[...text.normalize('NFC')].map(char=>{
   const key=base(char);
@@ -48,9 +52,10 @@ function updateLetter() {
   const hasText=Boolean(message.value.trim());
   $('count').value=`${message.value.length} / 500`;
   download.disabled=!hasText;
+  shareLetter.disabled=!hasText || sharePending;
   $('emptySymbol').hidden=hasText;
   $('emptyNote').hidden=hasText;
-  $('downloadStatus').textContent='';
+  downloadStatus.textContent='';
   encoded.replaceChildren(...(hasText ? encode(message.value).map(({char,key})=>key ? glyph(key) : char) : []));
 }
 
@@ -219,19 +224,48 @@ function exportImage(text) {
 download.addEventListener('click',()=>{
   exportImage(message.value).toBlob(blob=>{
     if(!blob) {
-      $('downloadStatus').textContent='Não foi possível baixar. Tente novamente.';
+      downloadStatus.textContent='Não foi possível baixar. Tente novamente.';
       return;
     }
     const url=URL.createObjectURL(blob);
     const link=document.createElement('a');
     link.href=url;
-    link.download='bilhete-gnomoso.png';
+    link.download=letterFilename;
     link.click();
     setTimeout(()=>URL.revokeObjectURL(url),1000);
     $('letter').classList.remove('sealed');
     requestAnimationFrame(()=>requestAnimationFrame(()=>$('letter').classList.add('sealed')));
-    $('downloadStatus').textContent='Bilhete pronto!';
+    downloadStatus.textContent='Bilhete pronto!';
   });
+});
+
+shareLetter.addEventListener('click',async()=>{
+  if(sharePending || !message.value.trim()) return;
+  const fallback='Toque em Baixar bilhete e anexe a imagem no WhatsApp ou no app de mensagens.';
+  downloadStatus.textContent='';
+  if(typeof navigator.share!=='function' || typeof navigator.canShare!=='function') {
+    downloadStatus.textContent=fallback;
+    return;
+  }
+
+  sharePending=true;
+  shareLetter.disabled=true;
+  try {
+    // Prepare the PNG synchronously to keep the tap's activation for navigator.share.
+    const data=exportImage(message.value).toDataURL('image/png');
+    const png=data.split(',')[1];
+    if(!png) throw new Error('PNG unavailable');
+    const bytes=Uint8Array.from(atob(png),character=>character.charCodeAt(0));
+    const file=new File([bytes],letterFilename,{type:'image/png'});
+    const payload={files:[file]};
+    if(navigator.canShare(payload)) await navigator.share(payload);
+    else downloadStatus.textContent=fallback;
+  } catch(error) {
+    if(error.name!=='AbortError') downloadStatus.textContent=fallback;
+  } finally {
+    sharePending=false;
+    shareLetter.disabled=!message.value.trim();
+  }
 });
 
 const source=document.createElement('canvas');

@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#484e22">
 <title>Correio dos Gnomos</title>
 <link rel="preload" href="amatic-bold.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="style.css?v=3">
-<script type="module" src="app.js?v=4"></script>
+<link rel="stylesheet" href="style.css?v=5">
+<script type="module" src="app.js?v=5"></script>
 </head>
 <body>
 <header class="top"><div class="wrap navbar"><a class="brand" href="#inicio"><span class="brand-seal" aria-hidden="true"><svg class="envelope" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="1" width="22" height="16" rx="2"/><path d="m2 3 10 7 10-7 M2 15l7-6m13 6-7-6"/></svg></span> Correio dos Gnomos</a><a class="nav-link" href="#alfabeto">Ver alfabeto <span aria-hidden="true">↓</span></a></div></header>
@@ -33,7 +33,10 @@
 </div><label class="sr" for="message">Mensagem em português</label><textarea id="message" maxlength="500" placeholder="Ex.: Encontro depois da aula!"></textarea><div class="field-foot"><button class="text-button" id="example" type="button">Usar um exemplo</button><output id="count" for="message">0 / 500</output></div>
 <p id="speechHelp" class="help">O ditado usa o reconhecimento de voz do navegador e pode precisar de internet.</p>
 <p id="speechStatus" class="help" role="status"></p></div>
-<div class="column"><p class="label red"><span class="dot"></span> GNOMÊS</p><h2>Bilhete secreto</h2><div id="letter" class="letter"><span id="emptySymbol" aria-hidden="true"><svg class="envelope" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="1" width="22" height="16" rx="2"/><path d="m2 3 10 7 10-7 M2 15l7-6m13 6-7-6"/></svg></span><p id="emptyNote">Seu bilhete aparece aqui</p><div id="encoded" aria-label="Bilhete em símbolos gnomosos"></div></div><div class="field-foot"><button type="button" class="primary" id="download" disabled>Baixar bilhete <span aria-hidden="true">↓</span></button><span id="downloadStatus" role="status"></span></div></div>
+<div class="column"><p class="label red"><span class="dot"></span> GNOMÊS</p><h2>Bilhete secreto</h2><div id="letter" class="letter"><span id="emptySymbol" aria-hidden="true"><svg class="envelope" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="1" width="22" height="16" rx="2"/><path d="m2 3 10 7 10-7 M2 15l7-6m13 6-7-6"/></svg></span><p id="emptyNote">Seu bilhete aparece aqui</p><div id="encoded" aria-label="Bilhete em símbolos gnomosos"></div></div><div class="letter-actions">
+<button type="button" class="primary" id="shareLetter" disabled>Compartilhar <span aria-hidden="true">↗</span></button>
+<button type="button" class="secondary" id="download" disabled>Baixar bilhete <span aria-hidden="true">↓</span></button>
+</div><p id="downloadStatus" class="help" role="status"></p></div>
 </div>
 <div class="station" id="readPanel" role="tabpanel" aria-labelledby="readTab" hidden>
 <div class="column"><p class="label red"><span class="dot"></span> GNOMÊS</p><h2>Foto do bilhete</h2>

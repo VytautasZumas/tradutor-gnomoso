@@ -2,7 +2,7 @@
 
 O Correio dos Gnomos é uma página em português para escrever e decifrar bilhetes com o alfabeto gnomoso, inspirada em *O Diário de Tarefas Gnomosas*.
 
-- Escreva uma mensagem e baixe o bilhete em PNG.
+- Escreva uma mensagem e compartilhe o bilhete em PNG pelo menu do aparelho ou baixe a imagem para anexar em outro app.
 - Envie uma foto ou captura de tela, recorte a parte escrita e revise as letras que deram dúvida. A leitura da imagem acontece no próprio aparelho.
 - Use o botão **Falar** para ditar uma mensagem. No iPhone e no iPad, use o microfone do teclado depois de tocar em **Falar**. Em outros aparelhos, o reconhecimento oferecido pelo navegador pode precisar de internet.
 
