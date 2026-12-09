@@ -272,6 +272,9 @@ const source=document.createElement('canvas');
 const preview=$('preview');
 const photoStatus=$('photoStatus');
 const readPhoto=$('readPhoto');
+const pastePhoto=$('pastePhoto');
+const pasteArea=$('pasteArea');
+const pasteTarget=$('pasteTarget');
 const decoded=$('decoded');
 const review=$('review');
 let crop, dragStart, loadRequest=0;
@@ -297,10 +300,7 @@ function clearReading() {
   review.replaceChildren();
 }
 
-async function loadPhoto(event) {
-  const file=event.target.files[0];
-  event.target.value='';
-  if(!file) return;
+async function loadPhoto(file) {
   const request=++loadRequest;
   readPhoto.disabled=true;
   $('photoArea').hidden=true;
@@ -320,6 +320,8 @@ async function loadPhoto(event) {
     drawPreview();
     $('photoArea').hidden=false;
     readPhoto.disabled=false;
+    if(document.activeElement===pasteTarget && !panels[1].hidden) readPhoto.focus();
+    pasteArea.hidden=true;
     photoStatus.textContent='Foto pronta para decifrar.';
   } catch {
     if(request===loadRequest) photoStatus.textContent='Não consegui abrir essa imagem. Tente uma foto em JPG, PNG ou WebP.';
@@ -328,8 +330,64 @@ async function loadPhoto(event) {
   }
 }
 
-$('camera').addEventListener('change',loadPhoto);
-$('photo').addEventListener('change',loadPhoto);
+function loadSelectedPhoto(event) {
+  const file=event.target.files[0];
+  event.target.value='';
+  if(file) loadPhoto(file);
+}
+
+$('camera').addEventListener('change',loadSelectedPhoto);
+$('photo').addEventListener('change',loadSelectedPhoto);
+
+function showPasteArea() {
+  pasteArea.hidden=false;
+  pasteTarget.focus();
+}
+
+pastePhoto.addEventListener('click',async()=>{
+  if(typeof navigator.clipboard?.read!=='function') {
+    showPasteArea();
+    return;
+  }
+
+  const request=loadRequest;
+  pastePhoto.disabled=true;
+  try {
+    const items=await navigator.clipboard.read();
+    for(const item of items) {
+      const type=item.types.find(type=>type.startsWith('image/'));
+      if(!type) continue;
+      const image=await item.getType(type);
+      if(request===loadRequest && !panels[1].hidden) loadPhoto(image);
+      return;
+    }
+    if(request===loadRequest && !panels[1].hidden) {
+      showPasteArea();
+      photoStatus.textContent='Não encontrei uma imagem copiada. Copie a foto ou a captura de tela e cole aqui.';
+    }
+  } catch {
+    if(request===loadRequest && !panels[1].hidden) showPasteArea();
+  } finally {
+    pastePhoto.disabled=false;
+  }
+});
+
+document.addEventListener('paste',event=>{
+  if(panels[1].hidden) return;
+  const clipboard=event.clipboardData;
+  if(!clipboard) return;
+  const image=Array.from(clipboard.files).find(file=>file.type.startsWith('image/')) ??
+    Array.from(clipboard.items).find(item=>item.kind==='file' && item.type.startsWith('image/'))?.getAsFile();
+  if(image) {
+    event.preventDefault();
+    loadPhoto(image);
+  } else if(event.target===pasteTarget) {
+    event.preventDefault();
+    photoStatus.textContent='Não encontrei uma imagem copiada. Copie a foto ou use Escolher imagem.';
+  }
+});
+
+pasteTarget.addEventListener('input',()=>{pasteTarget.textContent='';});
 
 function position(event) {
   const rect=preview.getBoundingClientRect();

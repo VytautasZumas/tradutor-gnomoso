@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#484e22">
 <title>Correio dos Gnomos</title>
 <link rel="preload" href="amatic-bold.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="style.css?v=5">
-<script type="module" src="app.js?v=5"></script>
+<link rel="stylesheet" href="style.css?v=6">
+<script type="module" src="app.js?v=6"></script>
 </head>
 <body>
 <header class="top"><div class="wrap navbar"><a class="brand" href="#inicio"><span class="brand-seal" aria-hidden="true"><svg class="envelope" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="1" width="22" height="16" rx="2"/><path d="m2 3 10 7 10-7 M2 15l7-6m13 6-7-6"/></svg></span> Correio dos Gnomos</a><a class="nav-link" href="#alfabeto">Ver alfabeto <span aria-hidden="true">↓</span></a></div></header>
@@ -41,7 +41,11 @@
 <div class="station" id="readPanel" role="tabpanel" aria-labelledby="readTab" hidden>
 <div class="column"><p class="label red"><span class="dot"></span> GNOMÊS</p><h2>Foto do bilhete</h2>
 <p class="help">Fotografe o papel de frente, com boa luz. Deixe um espaço entre cada símbolo e um espaço maior entre as palavras.</p>
-<div class="upload"><label class="primary file-button">Tirar foto<input type="file" id="camera" accept="image/*" capture="environment"></label><label class="secondary file-button">Escolher imagem<input type="file" id="photo" accept="image/*"></label></div>
+<div class="upload"><label class="primary file-button">Tirar foto<input type="file" id="camera" accept="image/*" capture="environment"></label><label class="secondary file-button">Escolher imagem<input type="file" id="photo" accept="image/*"></label><button class="secondary" id="pastePhoto" type="button" aria-controls="pasteArea">Colar foto</button></div>
+<div id="pasteArea" hidden>
+<p id="pasteHelp" class="help">No celular, toque e segure na área abaixo e escolha <strong>Colar</strong>. No computador, use Ctrl+V ou ⌘+V.</p>
+<div id="pasteTarget" contenteditable="true" role="textbox" aria-label="Área para colar a foto" aria-describedby="pasteHelp" spellcheck="false" inputmode="none"></div>
+</div>
 <figure id="photoArea" hidden><figcaption>Arraste para recortar. Selecione só a parte escrita em gnomês.</figcaption><canvas id="preview" aria-label="Foto do bilhete"></canvas><button type="button" class="text-button" id="resetCrop">Usar foto inteira</button></figure>
 <button type="button" class="primary" id="readPhoto" disabled>Decifrar bilhete <span aria-hidden="true">✦</span></button><p id="photoStatus" class="help" role="status"></p></div>
 <div class="column"><p class="label"><span class="dot"></span> PORTUGUÊS</p><h2>Mensagem revelada</h2><label class="sr" for="decoded">Mensagem decifrada editável</label><textarea id="decoded" placeholder="A mensagem aparece aqui. Você pode corrigir o texto."></textarea><div id="review"></div><p class="help privacy">A foto é lida no seu aparelho.</p></div>
